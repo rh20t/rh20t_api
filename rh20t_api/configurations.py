@@ -8,7 +8,9 @@ from transforms3d.quaternions import axangle2quat
 def bound_to_0_2pi(num): return (num + np.pi * 2 if num < 0 else num)
 
 def identical_tcp_preprocessor(tcp:np.ndarray): return tcp
-def kuka_tcp_preprocessor(tcp:np.ndarray): return np.array([tcp[0] / 1000., tcp[1] / 1000., tcp[2] / 1000., bound_to_0_2pi(tcp[3]), bound_to_0_2pi(tcp[4]), bound_to_0_2pi(tcp[5])], dtype=np.float64)
+# KUKA reports (A, B, C) as rotations about z, y, x (R = Rz(A) Ry(B) Rx(C)),
+# while tcp_as_q expects static xyz angles, so A and C are swapped here.
+def kuka_tcp_preprocessor(tcp:np.ndarray): return np.array([tcp[0] / 1000., tcp[1] / 1000., tcp[2] / 1000., bound_to_0_2pi(tcp[5]), bound_to_0_2pi(tcp[4]), bound_to_0_2pi(tcp[3])], dtype=np.float64)
 def franka_tcp_preprocessor(tcp:np.ndarray): return pose_array_quat_2_pose_array_euler(matrix_2_pose_array_quat(pose_array_rotvec_2_matrix(tcp) @ np.array([[1., 0., 0., 0.], [0., -1., 0., 0.], [0., 0., -1., 0], [0., 0., 0., 1.]], dtype=np.float64)))
 def ur5_tcp_preprocessor(tcp:np.ndarray): return np.array([tcp[0], tcp[1], tcp[2]] + axangle2quat(tcp[3:6], np.linalg.norm(tcp[3:6])).tolist(), dtype=np.float64)
 
