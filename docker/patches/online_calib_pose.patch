@@ -1,0 +1,13 @@
+diff --git a/rh20t_api/online.py b/rh20t_api/online.py
+index 6ca2793..945a6a7 100644
+--- a/rh20t_api/online.py
++++ b/rh20t_api/online.py
+@@ -102,7 +102,7 @@ class RH20TOnline:
+         self._intrinsics = load_dict_npy(os.path.join(calib_path, "intrinsics.npy"))
+         self._extrinsics = load_dict_npy(os.path.join(calib_path, "extrinsics.npy"))
+         for _k in self._extrinsics: self._extrinsics[_k] = self._extrinsics[_k][0]
+-        self._tcp_calib = np.load(os.path.join(calib_path, "tcp.npy"))
++        self._tcp_calib = conf.calib_tcp_preprocessor(np.load(os.path.join(calib_path, "tcp.npy")))
+         if len(self._tcp_calib) == 6: self._tcp_calib = tcp_as_q(self._tcp_calib)
+ 
+         self._calc_base_world_mat()
