@@ -1,0 +1,40 @@
+diff --git a/rh20t_api/scene.py b/rh20t_api/scene.py
+index cf2963e..1098fef 100644
+--- a/rh20t_api/scene.py
++++ b/rh20t_api/scene.py
+@@ -159,7 +159,7 @@ class RH20TScene:
+     def _load_ft_base_aligned(self): 
+         self._ft_base_aligned = load_dict_npy(os.path.join(self.folder, self._used_aligned_folder, "force_torque_base.npy"))
+         sort_by_timestamp(self._ft_base_aligned)
+-        if self._base_aligned_timestamps is None:
++        if self._base_aligned_timestamps_in_serial is None:
+             _t_v = []
+             for _k in self._ft_base_aligned: _t_v.extend([(_item["timestamp"], _k, _i) for _i, _item in enumerate(self._ft_base_aligned[_k])])
+             _t_v.sort()
+@@ -169,7 +169,7 @@ class RH20TScene:
+     def _load_tcp_base_aligned(self): 
+         self._tcp_base_aligned = load_dict_npy(os.path.join(self.folder, self._used_aligned_folder, "tcp_base.npy"))
+         sort_by_timestamp(self._tcp_base_aligned)
+-        if self._base_aligned_timestamps is None:
++        if self._base_aligned_timestamps_in_serial is None:
+             _t_v = []
+             for _k in self._tcp_base_aligned: _t_v.extend([(_item["timestamp"], _k, _i) for _i, _item in enumerate(self._tcp_base_aligned[_k])])
+             _t_v.sort()
+@@ -178,7 +178,7 @@ class RH20TScene:
+     
+     def _load_joint_angles_aligned(self):
+         self._joint_angles_aligned = load_dict_npy(os.path.join(self.folder, self._used_aligned_folder, "joint.npy"))
+-        if self._base_aligned_timestamps is None:
++        if self._base_aligned_timestamps_time_serial_pairs is None:
+             _t_v = []
+             for _k in self._joint_angles_aligned: _t_v.extend([(_t, _k) for _t in self._joint_angles_aligned[_k]])
+             _t_v.sort()
+@@ -187,7 +187,7 @@ class RH20TScene:
+     
+     def _load_gripper(self):
+         self._gripper = load_dict_npy(os.path.join(self.folder, self._used_aligned_folder, "gripper.npy"))
+-        if self._base_aligned_timestamps is None:
++        if self._base_aligned_timestamps_time_serial_pairs is None:
+             _t_v = []
+             for _k in self._gripper: _t_v.extend([(_t, _k) for _t in self._gripper[_k]])
+             _t_v.sort()

@@ -1,0 +1,17 @@
+diff --git a/visualize.py b/visualize.py
+index b10a9f8..f32c41b 100644
+--- a/visualize.py
++++ b/visualize.py
+@@ -41,8 +41,10 @@ def get_trans_mat(start_coord:np.ndarray, end_coord:np.ndarray):
+             trans_mat:      4x4 transformation matrix
+             scale:          the scale of the desired line segment/arrow
+     """
+-    _scale:float = np.linalg.norm(end_coord - start_coord)
+-    [_x, _y, _z] = ((end_coord - start_coord) / _scale).tolist()
++    _diff = end_coord - start_coord
++    if abs(_diff[2]) < 1e-6: _diff[2] = 1e-6 # the matrix below divides by the z component
++    _scale:float = np.linalg.norm(_diff)
++    [_x, _y, _z] = (_diff / _scale).tolist()
+     return np.array([
+             [1. / (1 + (_x / _z) * (_x / _z)),  0.,                                 _x, start_coord[0]], 
+             [0.,                                1. / (1 + (_y / _z) * (_y / _z)),   _y, start_coord[1]], 
